@@ -130,26 +130,26 @@ public class GameClient extends JFrame implements KeyListener, ActionListener {
         carRow2[3].setSpriteX(60);  carRow2[3].setSpriteY(690);
 
         
-        car5Label = new JLabel(); car5Image = new ImageIcon(getClass().getResource("images/car1.png"));
+        car5Label = new JLabel(); car5Image = new ImageIcon(getClass().getResource("images/car2.png"));
         car5Label.setIcon(car5Image); car5Label.setSize(50, 50); car5Label.setLocation(carRow2[0].getSpriteX(), carRow2[0].getSpriteY());
 
         
-        car6Label = new JLabel(); car6Image = new ImageIcon(getClass().getResource("images/car1.png"));
+        car6Label = new JLabel(); car6Image = new ImageIcon(getClass().getResource("images/car2.png"));
         car6Label.setIcon(car6Image); car6Label.setSize(50, 50); car6Label.setLocation(carRow2[1].getSpriteX(), carRow2[1].getSpriteY());
 
         
-        car7Label = new JLabel(); car7Image = new ImageIcon(getClass().getResource("images/car1.png"));
+        car7Label = new JLabel(); car7Image = new ImageIcon(getClass().getResource("images/car2.png"));
         car7Label.setIcon(car7Image); car7Label.setSize(50, 50); car7Label.setLocation(carRow2[2].getSpriteX(), carRow2[2].getSpriteY());
 
         
-        car8Label = new JLabel(); car8Image = new ImageIcon(getClass().getResource("images/car1.png"));
+        car8Label = new JLabel(); car8Image = new ImageIcon(getClass().getResource("images/car2.png"));
         car8Label.setIcon(car8Image); car8Label.setSize(50, 50); car8Label.setLocation(carRow2[3].getSpriteX(), carRow2[3].getSpriteY());
 
         
         JLabel[] r2Labels = {car5Label, car6Label, car7Label, car8Label};
         for (int i = 0; i < 4; i++) {
             carRow2[i].setSpriteWidth(50); carRow2[i].setSpriteHeight(50);
-            carRow2[i].setSpriteImage("car1.png"); carRow2[i].setMoving(false); carRow2[i].setVisible(true);
+            carRow2[i].setSpriteImage("car2.png"); carRow2[i].setMoving(false); carRow2[i].setVisible(true);
             carRow2[i].setCharacter2Label(r2Labels[i]); carRow2[i].setCharacter1(character1); carRow2[i].setCharacter1label(character1Label);
             carRow2[i].setReverse(true);
         }
@@ -500,12 +500,12 @@ public class GameClient extends JFrame implements KeyListener, ActionListener {
         if (e.getSource() == visibilityButton) {
             boolean currentlyVisible = Boolean.TRUE.equals(carRow1[0].getVisible());
             if (currentlyVisible) {
-                sendCommandToServer("HIDETARDIS");
+                sendCommandToServer("HIDECARS");
                 visibilityButton.setText("SHOW");
                 
             } else {
             	
-                sendCommandToServer("SHOWTARDIS");
+                sendCommandToServer("SHOWCARS");
                 visibilityButton.setText("HIDE");
             }
         } else if (e.getSource() == startButton) {
