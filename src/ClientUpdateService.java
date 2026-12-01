@@ -43,6 +43,8 @@ public class ClientUpdateService implements Runnable {
     
     
     private void handleMessage(String line) {
+    		System.out.println("Client received: " + line);
+    	
         String[] parts = line.split("\\s+");
         if (parts.length == 0) {
             return;
